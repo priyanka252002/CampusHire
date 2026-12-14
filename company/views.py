@@ -129,7 +129,8 @@ def delete_company(request,id):
     company.delete()
     return redirect('view_company')
 
-
+@never_cache
+@login_required
 def view_applied_students(request, company_id):
     company = get_object_or_404(Company, id=company_id)
 

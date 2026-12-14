@@ -6,14 +6,18 @@ from students.models import Student,AppliedDrive
 from company.models import Company
 from django.contrib.auth import update_session_auth_hash
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.cache import never_cache
+
 
 
 # Create your views here.
+@never_cache
 @login_required
 def students_home(request):
     return render(request, 'student.html')
 
 
+@never_cache
 @login_required
 def add_student(request):
     if request.method == "POST":
@@ -66,12 +70,14 @@ def add_student(request):
 
     return render(request, 'add_student.html', {'action': 'Add'})
 
+@never_cache
 @login_required
 def view_student(request):
     students = Student.objects.all()
     context = {'students':students}
     return render(request, 'view_student.html', context)
 
+@never_cache
 @login_required
 def student_profile(request):
     student = get_object_or_404(Student, user=request.user)
@@ -105,6 +111,7 @@ def student_profile(request):
         return redirect('student_profile')
     return render(request, 'add_student.html', {'student': student, 'action': 'profile'})
 
+@never_cache
 @login_required
 def available_drives(request):
     user = request.user
@@ -133,6 +140,7 @@ def available_drives(request):
         "applied": applied
     })
 
+@never_cache
 @login_required
 def applied_drives(request):
     user = request.user
@@ -144,6 +152,7 @@ def applied_drives(request):
         "applied_drives": applied_drives
     })
 
+@never_cache
 @login_required
 def update_student(request,id):
     student = get_object_or_404(Student, id=id)
@@ -160,12 +169,14 @@ def update_student(request,id):
         return redirect('view_student')
     return render(request, 'add_student.html', {'student': student, 'action': 'update'})
 
+@never_cache
 @login_required
 def delete_student(request,id):
     student = get_object_or_404(Student, id=id)
     student.delete()
     return redirect('view_student')
 
+@never_cache
 @login_required
 def change_password(request):
     if request.method == 'POST':
@@ -187,6 +198,7 @@ def change_password(request):
 
     return render(request, 'change_password.html')
 
+@never_cache
 @login_required
 def apply_drive(request, company_id):
     user = request.user
