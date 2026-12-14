@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="student-page">
+
+    <div class="container">
+
+        <h2 class="student-heading">
+            Student Management
+        </h2>
+
+        <p class="student-subtitle">
+            Manage student information, profiles, and placement opportunities.
+        </p>
+
+        <div class="row justify-content-center">
+
+            {% if request.user.user_type == 'admin' or request.user.user_type == 'hr' %}
+
+            <!-- Add Student Card -->
+            <div class="col-12 col-sm-8 col-md-6 col-lg-4">
+                <div class="student-card text-center">
+
+                    <div class="student-icon icon-green">
+                        ➕
+                    </div>
+
+                    <h4 class="title-green">Add Student</h4>
+
+                    <p>
+                        Register a new student into the system.
+                    </p>
+
+                    <a href="{% url 'add_student' %}"
+                       class="student-btn btn-green">
+                        + Add Student
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- View Students Card -->
+            <div class="col-12 col-sm-8 col-md-6 col-lg-4">
+                <div class="student-card text-center">
+
+                    <div class="student-icon icon-blue">
+                        👥
+                    </div>
+
+                    <h4 class="title-blue">View Students</h4>
+
+                    <p>
+                        Check and manage all registered students.
+                    </p>
+
+                    <a href="{% url 'view_student' %}"
+                       class="student-btn btn-blue">
+                        View Students →
+                    </a>
+
+                </div>
+            </div>
+
+            {% elif request.user.user_type == 'student' %}
+
+            <!-- Profile Card -->
+            <div class="col-12 col-sm-8 col-md-6 col-lg-4">
+                <div class="student-card text-center">
+
+                    <div class="student-icon icon-purple">
+                        👤
+                    </div>
+
+                    <h4 class="title-purple">My Profile</h4>
+
+                    <p>
+                        Update your personal and academic information.
+                    </p>
+
+                    <a href="{% url 'student_profile' %}"
+                       class="student-btn btn-purple">
+                        View Profile →
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- View Drives Card -->
+            <div class="col-12 col-sm-8 col-md-6 col-lg-4">
+                <div class="student-card text-center">
+
+                    <div class="student-icon icon-orange">
+                        🏢
+                    </div>
+
+                    <h4 class="title-orange">Available Drives</h4>
+
+                    <p>
+                        View active drives and apply for opportunities.
+                    </p>
+
+                    <a href="{% url 'available_drives' %}"
+                       class="student-btn btn-orange">
+                        View Drives →
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- Applied Drives Card -->
+            <div class="col-12 col-sm-8 col-md-6 col-lg-4">
+                <div class="student-card text-center">
+
+                    <div class="student-icon icon-red">
+                        📋
+                    </div>
+
+                    <h4 class="title-red">Applied Drives</h4>
+
+                    <p>
+                        Track all your job applications and results.
+                    </p>
+
+                    <a href="{% url 'applied_drives' %}"
+                       class="student-btn btn-red">
+                        Applied Drives →
+                    </a>
+
+                </div>
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

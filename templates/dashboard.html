@@ -1,0 +1,242 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="home-page">
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                CAMPUS PLACEMENT MANAGEMENT SYSTEM
+            </div>
+
+            <h1 class="hero-title">
+                Welcome to <span>CapusHire</span>
+            </h1>
+
+            <p class="hero-description">
+                A centralized platform built with Python and Django
+                to simplify campus recruitment, manage placement drives,
+                connect students with opportunities, and track applications
+                efficiently.
+            </p>
+
+            <p class="hero-note">
+                🎓 Student Management &nbsp; • &nbsp;
+                🏢 Company Drives &nbsp; • &nbsp;
+                📋 Application Tracking
+            </p>
+
+        </div>
+    </section>
+
+
+    <div class="home-content">
+
+        <!-- Key Features -->
+        <section class="home-section">
+
+            <div class="section-label">What the platform offers</div>
+
+            <h2 class="section-heading">Key Features</h2>
+
+            <p class="section-description">
+                Everything needed to organize and manage campus placement
+                activities in one place.
+            </p>
+
+            <div class="row g-4">
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">👨‍🎓</div>
+                        <h5>Student Management</h5>
+                        <p>
+                            Maintain student profiles, qualifications,
+                            technical skills, contact information,
+                            and graduation details.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">🏢</div>
+                        <h5>Company Drives</h5>
+                        <p>
+                            Manage company information, job roles,
+                            salary packages, required skills,
+                            and placement drive status.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h5>Skill-Based Matching</h5>
+                        <p>
+                            Help students discover active placement
+                            opportunities that match their
+                            technical skills.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">📋</div>
+                        <h5>Application Tracking</h5>
+                        <p>
+                            Apply for available drives, prevent duplicate
+                            applications, and review submitted
+                            applications.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- User Roles -->
+        <section class="home-section">
+
+            <div class="section-label">Access and permissions</div>
+
+            <h2 class="section-heading">Designed for Every Role</h2>
+
+            <p class="section-description">
+                Separate role-based access helps each user manage
+                their placement-related activities.
+            </p>
+
+            <div class="row g-4">
+
+                <!-- Admin -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="role-card role-admin">
+
+                        <div class="role-icon">👨‍💼</div>
+
+                        <h5>Administrator</h5>
+
+                        <ul>
+                            <li>Manage student and employee records</li>
+                            <li>Manage company and placement details</li>
+                            <li>View student information and applications</li>
+                            <li>Oversee placement activities</li>
+                        </ul>
+
+                    </div>
+                </div>
+
+                <!-- HR -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="role-card role-hr">
+
+                        <div class="role-icon">🧑‍💻</div>
+
+                        <h5>HR</h5>
+
+                        <ul>
+                            <li>Add and maintain company drives</li>
+                            <li>Manage student information</li>
+                            <li>Specify job roles and required skills</li>
+                            <li>View applicants for company drives</li>
+                        </ul>
+
+                    </div>
+                </div>
+
+                <!-- Student -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="role-card role-student">
+
+                        <div class="role-icon">🎓</div>
+
+                        <h5>Student</h5>
+
+                        <ul>
+                            <li>View and update personal profiles</li>
+                            <li>Maintain qualifications and skills</li>
+                            <li>Explore available placement drives</li>
+                            <li>Apply and track applications</li>
+                        </ul>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Technologies -->
+        <section class="home-section">
+
+            <div class="section-label">Built with</div>
+
+            <h2 class="section-heading">Technologies Used</h2>
+
+            <p class="section-description">
+                Technologies and tools used to develop the CapusHire platform.
+            </p>
+
+            <div class="technology-panel">
+
+                <div class="technology-list">
+
+                    <span class="technology-badge">🐍 Python</span>
+
+                    <span class="technology-badge">⚙️ Django</span>
+
+                    <span class="technology-badge">🌐 HTML</span>
+
+                    <span class="technology-badge">🎨 CSS</span>
+
+                    <span class="technology-badge">🅱️ Bootstrap</span>
+
+                    <span class="technology-badge">🗄️ Django ORM</span>
+
+                    <span class="technology-badge">🔐 Django Authentication</span>
+
+                </div>
+
+                <p class="text-secondary small mt-3 mb-0">
+                    Database: Use the database configured in your Django
+                    settings, such as MySQL or SQLite.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- Project Objective -->
+        <section class="objective-section">
+
+            <h4>🚀 Our Objective</h4>
+
+            <p>
+                CapusHire aims to simplify campus recruitment by bringing
+                student information, company placement drives, skill-based
+                eligibility matching, and application tracking into one
+                centralized platform. It helps students explore relevant
+                opportunities while enabling HR and administrators to
+                manage placement activities more efficiently.
+            </p>
+
+        </section>
+
+
+        <!-- Footer -->
+        <div class="project-footer">
+            CapusHire — Campus Placement & Recruitment Management System
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

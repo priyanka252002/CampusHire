@@ -1,0 +1,922 @@
+/* =====================================================================
+   CampusHire - single stylesheet for all templates
+   Place at: static/css/style.css
+   ===================================================================== */
+
+/* ---------- 1. Bootstrap 5 helper classes -------------------------------
+   base.html loads Bootstrap 3.4.1, but your templates use Bootstrap 5
+   class names (card, d-grid, mt-4, badge bg-success ...). These small
+   rules make them work. If you switch base.html to Bootstrap 5, delete
+   this whole section. */
+
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 16px; }
+.mt-4 { margin-top: 24px; }
+.mb-0 { margin-bottom: 0; }
+.mb-3 { margin-bottom: 16px; }
+.mb-4 { margin-bottom: 24px; }
+.p-4  { padding: 24px; }
+.w-100 { width: 100%; }
+.fw-bold { font-weight: 700; }
+.text-secondary { color: #6c757d; }
+.bg-white { background: #fff; }
+.rounded { border-radius: 8px; }
+.shadow-sm { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
+.shadow-lg { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12); }
+
+.card { border: 1px solid #e5e7eb; }
+.form-label { display: inline-block; margin-bottom: 6px; font-weight: 700; }
+
+.d-grid { display: grid; gap: 10px; }
+
+/* centred rows (replaces Bootstrap 5 flex row) */
+.row.justify-content-center {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.row.justify-content-center::before,
+.row.justify-content-center::after { display: none; }
+
+/* :where() gives this rule zero specificity, so Bootstrap 3's
+   .col-sm-* / .col-md-* / .col-lg-* widths still win on larger screens
+   and .col-12 only means "full width" on small screens. */
+:where(.col-12) {
+    width: 100%;
+    position: relative;
+    min-height: 1px;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* equal-height cards in the dashboard rows */
+.row.g-4 {
+    display: flex;
+    flex-wrap: wrap;
+}
+.row.g-4::before,
+.row.g-4::after { display: none; }
+.row.g-4 > [class*="col-"] { margin-bottom: 24px; }
+
+/* tables */
+.table-dark th { background: #212529; color: #fff; }
+.table-bordered.table-striped td,
+.table-bordered.table-striped th { vertical-align: middle !important; }
+
+/* badges */
+.badge.bg-success { background: #198754; }
+.badge.bg-danger  { background: #dc3545; }
+.badge.bg-info    { background: #0dcaf0; }
+.text-dark { color: #212529; }
+
+
+/* ---------- 2. Shared page layout (all management pages) ---------------- */
+
+.company-page,
+.employee-page,
+.student-page {
+    min-height: 75vh;
+    padding: 45px 20px;
+    background: #f4f8f7;
+    font-family: Arial, sans-serif;
+}
+
+.company-heading,
+.employee-heading,
+.student-heading {
+    text-align: center;
+    color: #164e63;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.company-subtitle,
+.employee-subtitle,
+.student-subtitle {
+    text-align: center;
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 40px;
+}
+
+/* cards */
+.company-card,
+.employee-card,
+.student-card {
+    background: #ffffff;
+    border: 1px solid #e2ece8;
+    border-radius: 16px;
+    padding: 30px 22px;
+    margin-bottom: 25px;
+    min-height: 265px;
+    box-shadow: 0 5px 18px rgba(22, 78, 99, 0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.student-card { min-height: 285px; }
+
+.company-card:hover,
+.employee-card:hover,
+.student-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(15, 118, 110, 0.15);
+}
+
+.company-card h4,
+.employee-card h4,
+.student-card h4 {
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.company-card p,
+.employee-card p,
+.student-card p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+    min-height: 50px;
+    margin-bottom: 22px;
+}
+
+/* icons */
+.company-icon,
+.employee-icon,
+.student-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    font-size: 30px;
+}
+
+.add-icon,  .icon-green  { background: #d1fae5; }
+.view-icon, .icon-blue   { background: #dbeafe; }
+.icon-purple { background: #ede9fe; }
+.icon-orange { background: #ffedd5; }
+.icon-red    { background: #fee2e2; }
+
+/* titles */
+.add-title,  .title-green  { color: #0f766e; }
+.view-title, .title-blue   { color: #2563eb; }
+.title-purple { color: #7c3aed; }
+.title-orange { color: #c2410c; }
+.title-red    { color: #dc2626; }
+
+/* buttons */
+.company-btn,
+.employee-btn,
+.student-btn {
+    display: inline-block;
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 8px;
+    color: #ffffff !important;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.add-btn,  .btn-green  { background: #0f766e; }
+.add-btn:hover,  .btn-green:hover  { background: #115e59; box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2); }
+
+.view-btn, .btn-blue   { background: #2563eb; }
+.view-btn:hover, .btn-blue:hover   { background: #1d4ed8; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2); }
+
+.btn-purple { background: #7c3aed; }
+.btn-purple:hover { background: #6d28d9; }
+
+.btn-orange { background: #ea580c; }
+.btn-orange:hover { background: #c2410c; }
+
+.btn-red { background: #dc2626; }
+.btn-red:hover { background: #b91c1c; }
+
+@media (max-width: 767px) {
+    .company-page,
+    .employee-page,
+    .student-page { padding: 30px 15px; }
+
+    .company-heading,
+    .employee-heading,
+    .student-heading { font-size: 26px; }
+
+    .company-card,
+    .employee-card,
+    .student-card { min-height: auto; padding: 25px 20px; }
+}
+
+
+/* ---------- 3. Contact admin page --------------------------------------- */
+
+.contact-admin-container {
+    min-height: 75vh;
+    padding: 50px 20px;
+    background: #f4f8f7;
+    font-family: Arial, sans-serif;
+}
+
+.contact-admin-heading {
+    text-align: center;
+    color: #245b50;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.contact-admin-subtitle {
+    text-align: center;
+    color: #64748b;
+    font-size: 16px;
+    margin-bottom: 40px;
+}
+
+.admin-card {
+    background: #ffffff;
+    border: 1px solid #e2ece8;
+    border-radius: 16px;
+    padding: 28px;
+    height: 100%;
+    box-shadow: 0 5px 18px rgba(36, 91, 80, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(36, 91, 80, 0.15);
+}
+
+.admin-avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #dcefe9;
+    color: #245b50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0 auto 18px;
+}
+
+.admin-name {
+    text-align: center;
+    color: #243b35;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.admin-role {
+    text-align: center;
+    color: #21836d;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.admin-contact-info {
+    background: #f7faf9;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.admin-contact-label {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.admin-contact-info a {
+    color: #245b50;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.admin-contact-info a:hover {
+    color: #13866f;
+    text-decoration: underline;
+}
+
+.admin-contact-info p {
+    color: #64748b;
+    margin: 0;
+    font-size: 14px;
+}
+
+.no-admin-message {
+    max-width: 600px;
+    margin: auto;
+    padding: 25px;
+    background: #ffffff;
+    color: #64748b;
+    text-align: center;
+    border: 1px solid #e2ece8;
+    border-radius: 12px;
+}
+
+@media (max-width: 576px) {
+    .contact-admin-container { padding: 35px 15px; }
+    .contact-admin-heading { font-size: 26px; }
+    .admin-card { padding: 22px; }
+}
+
+
+/* ---------- 4. Dashboard / home page ------------------------------------ */
+
+.home-page {
+    color: #334155;
+    font-family: Arial, sans-serif;
+    padding-bottom: 40px;
+    background: #f8fafc;
+}
+
+.home-page * { box-sizing: border-box; }
+
+/* hero */
+.hero-section {
+    position: relative;
+    overflow: hidden;
+    padding: 75px 30px;
+    color: white;
+    text-align: center;
+    background: linear-gradient(135deg, #164e63, #0f766e, #2563eb);
+    border-radius: 0 0 35px 35px;
+}
+
+.hero-section::before {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    top: -100px;
+    right: -50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.hero-section::after {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    bottom: -100px;
+    left: -50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 850px;
+    margin: auto;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.hero-title {
+    font-size: clamp(34px, 5vw, 54px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 18px;
+}
+
+.hero-title span { color: #a7f3d0; }
+
+.hero-description {
+    max-width: 720px;
+    margin: 0 auto;
+    color: #e2f2f5;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.hero-note {
+    margin-top: 28px;
+    font-size: 13px;
+    color: #d1fae5;
+}
+
+/* sections */
+.home-content {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 22px;
+}
+
+.home-section { padding-top: 55px; }
+
+.section-heading {
+    color: #164e63;
+    font-size: 27px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.section-description {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.section-label {
+    color: #0f766e;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+/* feature cards */
+.feature-card {
+    height: 100%;
+    padding: 26px 23px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    border-color: #99d5c6;
+    box-shadow: 0 12px 26px rgba(15, 118, 110, 0.12);
+}
+
+.feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 20px;
+    border-radius: 14px;
+    background: #e0f2fe;
+    font-size: 26px;
+}
+
+/* NOTE: the cards are wrapped in column divs, so each card is the first
+   child of its column and nth-child on .feature-card never matched.
+   Selecting the column instead makes the icon colours actually work. */
+.row > div:nth-child(2) .feature-icon { background: #d1fae5; }
+.row > div:nth-child(3) .feature-icon { background: #fef3c7; }
+.row > div:nth-child(4) .feature-icon { background: #ede9fe; }
+
+.feature-card h5 {
+    color: #1e293b;
+    font-weight: 700;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+/* role cards */
+.role-card {
+    height: 100%;
+    padding: 27px 24px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.role-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+}
+
+.role-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.role-admin   { border-top: 4px solid #0f766e; }
+.role-admin .role-icon   { background: #d1fae5; }
+.role-hr      { border-top: 4px solid #0284c7; }
+.role-hr .role-icon      { background: #e0f2fe; }
+.role-student { border-top: 4px solid #7c3aed; }
+.role-student .role-icon { background: #ede9fe; }
+
+.role-card h5 {
+    color: #1e293b;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.role-card ul { padding-left: 19px; margin-bottom: 0; }
+
+.role-card li {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+    padding-bottom: 7px;
+}
+
+/* technology */
+.technology-panel {
+    padding: 30px;
+    border-radius: 18px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+}
+
+.technology-list { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.technology-badge {
+    padding: 10px 17px;
+    color: #164e63;
+    background: #ecfeff;
+    border: 1px solid #ccece9;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* objective */
+.objective-section {
+    margin-top: 55px;
+    padding: 35px 30px;
+    border-radius: 18px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #164e63, #0f766e);
+}
+
+.objective-section h4 { font-weight: 700; margin-bottom: 14px; }
+
+.objective-section p {
+    color: #e2f2f5;
+    line-height: 1.9;
+    margin-bottom: 0;
+}
+
+.project-footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 35px;
+}
+
+@media (max-width: 768px) {
+    .hero-section { padding: 55px 20px; border-radius: 0 0 24px 24px; }
+    .hero-description { font-size: 15px; }
+    .home-section { padding-top: 40px; }
+    .section-heading { font-size: 23px; }
+    .technology-panel { padding: 22px; }
+    .objective-section { padding: 28px 22px; margin-top: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .feature-card,
+    .role-card,
+    .company-card,
+    .employee-card,
+    .student-card,
+    .admin-card { transition: none; }
+}
+
+
+/* ---------- 5. Login page -------------------------------------------------
+   Everything here is scoped under body.login-page so it can't leak into
+   other pages. Add class="login-page" to <body> in login.html. */
+
+body.login-page {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #e8f5f5, #c9e6e3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 16px;
+    color: #183153;
+    margin: 0;
+}
+
+.login-page *,
+.login-page *::before,
+.login-page *::after { box-sizing: border-box; }
+
+.login-page .login-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-width: 1050px;
+    min-height: 590px;
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(20, 60, 80, 0.18);
+}
+
+/* left branding */
+.login-page .welcome-section {
+    background: linear-gradient(145deg, #103b60, #176a85);
+    color: white;
+    padding: 48px 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-page .welcome-section::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border: 45px solid rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    top: -100px;
+    right: -120px;
+}
+
+.login-page .brand {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+    position: relative;
+}
+
+.login-page .brand span { color: #55e0ce; }
+
+.login-page .brand-subtitle {
+    color: #d2e8f3;
+    font-size: 13px;
+    margin-bottom: 48px;
+    letter-spacing: 0.4px;
+}
+
+.login-page .welcome-section h1 {
+    font-size: 38px;
+    line-height: 1.2;
+    margin: 0 0 18px;
+}
+
+.login-page .welcome-section h1 span { color: #55e0ce; }
+
+.login-page .welcome-description {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #dcebf5;
+    margin-bottom: 32px;
+    max-width: 390px;
+}
+
+.login-page .benefit {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.login-page .benefit-icon {
+    min-width: 44px;
+    height: 44px;
+    background: rgba(85, 224, 206, 0.16);
+    border: 1px solid rgba(85, 224, 206, 0.3);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.login-page .benefit h3 { font-size: 15px; margin: 0 0 5px; }
+
+.login-page .benefit p {
+    font-size: 12px;
+    color: #c8dfed;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.login-page .tagline {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #7ff0df;
+    font-style: italic;
+}
+
+/* right form */
+.login-page .form-section {
+    padding: 48px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-page .top-link {
+    text-align: right;
+    margin-bottom: 32px;
+    font-size: 13px;
+    color: #65758b;
+}
+
+.login-page .top-link a,
+.login-page .forgot-link {
+    color: #078c89;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.login-page .top-link a:hover,
+.login-page .forgot-link:hover { text-decoration: underline; }
+
+.login-page .form-heading { text-align: center; margin-bottom: 30px; }
+
+.login-page .form-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 20px;
+    background: #e4f7f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    font-size: 31px;
+}
+
+.login-page .form-heading h2 {
+    font-size: 30px;
+    color: #17365b;
+    margin: 0 0 10px;
+}
+
+.login-page .form-heading p { color: #77869b; font-size: 14px; margin: 0; }
+
+.login-page .form-label {
+    display: block;
+    color: #253c5b;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.login-page .input-wrapper { position: relative; margin-bottom: 22px; }
+
+.login-page .form-input {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #d8e1eb;
+    border-radius: 10px;
+    background: #fbfcfe;
+    color: #203854;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-page .form-input:focus {
+    outline: none;
+    border-color: #159b96;
+    box-shadow: 0 0 0 4px rgba(21, 155, 150, 0.12);
+    background: white;
+}
+
+.login-page .form-input::placeholder { color: #a1adbd; }
+
+.login-page .form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 0 25px;
+    font-size: 12px;
+    color: #64748b;
+    gap: 10px;
+}
+
+.login-page .remember-label { display: flex; align-items: center; gap: 7px; }
+.login-page .remember-label input { accent-color: #078c89; }
+
+.login-page .login-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(100deg, #087f83, #12a69b);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(8, 127, 131, 0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.login-page .login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px rgba(8, 127, 131, 0.3);
+}
+
+.login-page .login-btn:active { transform: translateY(0); }
+
+.login-page .error-box {
+    background: #fff0f0;
+    border: 1px solid #ffcaca;
+    color: #b42318;
+    padding: 12px 15px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.login-page .error-box p { margin: 4px 0; }
+
+.login-page .security-note {
+    margin-top: 28px;
+    text-align: center;
+    color: #718096;
+    font-size: 12px;
+}
+
+.login-page .career-tip {
+    margin-top: 26px;
+    padding: 16px;
+    border-radius: 12px;
+    background: #eaf8f6;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.login-page .career-tip-icon { font-size: 23px; }
+.login-page .career-tip h4 { color: #087f83; font-size: 13px; margin: 0 0 5px; }
+.login-page .career-tip p { color: #667d91; font-size: 12px; line-height: 1.6; margin: 0; }
+
+.login-page .footer {
+    margin-top: 30px;
+    text-align: center;
+    color: #9aa6b5;
+    font-size: 11px;
+}
+
+.alert-danger {
+    color: #842029;
+    background-color: #f8d7da;
+    border: 1px solid #f5c2c7;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+@media (max-width: 760px) {
+    body.login-page { padding: 18px 12px; align-items: flex-start; }
+    .login-page .login-container { grid-template-columns: 1fr; max-width: 460px; }
+    .login-page .welcome-section { padding: 30px 25px; }
+    .login-page .brand { font-size: 27px; }
+    .login-page .brand-subtitle { margin-bottom: 25px; }
+    .login-page .welcome-section h1 { font-size: 29px; }
+    .login-page .welcome-description { margin-bottom: 22px; }
+    .login-page .benefit { margin-bottom: 15px; }
+    .login-page .tagline { margin-top: 5px; }
+    .login-page .form-section { padding: 30px 25px; }
+    .login-page .top-link { margin-bottom: 25px; }
+    .login-page .form-heading h2 { font-size: 26px; }
+}
+
+@media (max-width: 360px) {
+    .login-page .form-options { align-items: flex-start; flex-direction: column; }
+}

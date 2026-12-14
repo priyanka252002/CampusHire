@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="company-page">
+
+    <div class="container">
+
+        <h2 class="company-heading">
+            Company Management
+        </h2>
+
+        <p class="company-subtitle">
+            Add company details and manage existing placement opportunities.
+        </p>
+
+        <div class="row justify-content-center">
+
+            <!-- Add Company Card -->
+            <div class="col-12 col-sm-8 col-md-5 col-lg-4">
+                <div class="company-card text-center">
+
+                    <div class="company-icon add-icon">
+                        🏢
+                    </div>
+
+                    <h4 class="add-title">Add Company</h4>
+
+                    <p class="company-description">
+                        Create a new company record and add to database.
+                    </p>
+
+                    <a href="{% url 'add_company' %}"
+                       class="company-btn add-btn">
+                        + Add Company
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- View Company Card -->
+            <div class="col-12 col-sm-8 col-md-5 col-lg-4">
+                <div class="company-card text-center">
+
+                    <div class="company-icon view-icon">
+                        📋
+                    </div>
+
+                    <h4 class="view-title">View Companies</h4>
+
+                    <p class="company-description">
+                        Check all company records and manage them.
+                    </p>
+
+                    <a href="{% url 'view_company' %}"
+                       class="company-btn view-btn">
+                        View Companies →
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

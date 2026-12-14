@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | CampusHire</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="login-page">
+
+<div class="login-container">
+
+    <!-- Branding and Introduction -->
+
+    <section class="welcome-section">
+
+        <div class="brand">🎓 Campus<span>Hire</span></div>
+
+        <p class="brand-subtitle">
+            Campus Recruitment Management System
+        </p>
+
+        <h1>
+            Your Career<br>
+            Starts <span>Here.</span>
+        </h1>
+
+        <p class="welcome-description">
+            Discover placement opportunities, connect with companies,
+            and take the next step in your professional journey with CampusHire.
+        </p>
+
+        <div class="benefit">
+            <div class="benefit-icon">👨‍🎓</div>
+            <div>
+                <h3>For Students</h3>
+                <p>Explore eligible placement drives and showcase your skills.</p>
+            </div>
+        </div>
+
+        <div class="benefit">
+            <div class="benefit-icon">🏢</div>
+            <div>
+                <h3>For HR</h3>
+                <p>Manage company drives and review student applications.</p>
+            </div>
+        </div>
+
+        <div class="benefit">
+            <div class="benefit-icon">🛡️</div>
+            <div>
+                <h3>For Admin</h3>
+                <p>Manage student records, companies, and placement activities.</p>
+            </div>
+        </div>
+
+        <p class="tagline">
+            Better Opportunities. Brighter Futures.
+        </p>
+
+    </section>
+
+    <!-- Login Form -->
+
+    <section class="form-section">
+
+        <div class="top-link">
+            Need an account?
+            <a href="{% url 'contact_admin' %}">Contact Admin</a>
+        </div>
+
+        <div class="form-heading">
+            <div class="form-icon">🎓</div>
+            <h2>Welcome Back!</h2>
+            <p>Log in to your CampusHire account</p>
+        </div>
+
+        {% if form.errors %}
+            <div class="error-box" role="alert">
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                {% endfor %}
+
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label class="form-label" for="username">
+                Username/Email:
+            </label>
+
+            <div class="input-wrapper">
+                <input
+                    class="form-input"
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username/email"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <label class="form-label" for="password">
+                Password
+            </label>
+
+            <div class="input-wrapper">
+                <input
+                    class="form-input"
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button class="login-btn" type="submit">
+                Log In
+            </button>
+
+        </form>
+
+    </section>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="employee-page">
+
+    <div class="container">
+
+        <h2 class="employee-heading">
+            Employee Management
+        </h2>
+
+        <p class="employee-subtitle">
+            Create employee records and manage existing employee information.
+        </p>
+
+        <div class="row justify-content-center">
+
+            <!-- Add Employee Card -->
+            <div class="col-12 col-sm-8 col-md-5 col-lg-4">
+                <div class="employee-card text-center">
+
+                    <div class="employee-icon add-icon">
+                        👤
+                    </div>
+
+                    <h4 class="add-title">Add Employee</h4>
+
+                    <p class="employee-description">
+                        Create a new employee record and add to database.
+                    </p>
+
+                    <a href="{% url 'add_employee' %}"
+                       class="employee-btn add-btn">
+                        + Add Employee
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- View Employee Card -->
+            <div class="col-12 col-sm-8 col-md-5 col-lg-4">
+                <div class="employee-card text-center">
+
+                    <div class="employee-icon view-icon">
+                        👥
+                    </div>
+
+                    <h4 class="view-title">View Employees</h4>
+
+                    <p class="employee-description">
+                        Check all employee records and manage them.
+                    </p>
+
+                    <a href="{% url 'view_employee' %}"
+                       class="employee-btn view-btn">
+                        View Employees →
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
