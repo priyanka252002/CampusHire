@@ -112,8 +112,6 @@ def delete_employee(request, id):
     messages.success(request, "Employee deleted successfully!")
     return redirect('view_employee')
 
-@never_cache
-@login_required
 def contact_admin(request):
     admins = CustomUser.objects.filter(
         user_type='admin',
